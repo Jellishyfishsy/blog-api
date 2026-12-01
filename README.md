@@ -95,8 +95,12 @@ Có thể test nhanh bằng file [`api-test.http`](api-test.http) (dùng extensi
 └── src
     ├── main
     │   ├── java/com/example/demo
-    │   │   ├── DemoApplication.java   # Điểm khởi động
-    │   │   └── UserControler.java     # CRUD /api/users
+    │   ├── controller/UserController.java
+    │   ├── dto/          UserRequest, UserResponse, ErrorResponse
+    │   ├── entity/       User
+    │   ├── exception/    ResourceNotFoundException, DuplicateEmailException, GlobalExceptionHandler
+    │   ├── repository/   UserRepository
+    │   └── service/      UserService
     │   └── resources/application.properties
     └── test/java/com/example/demo
         └── DemoApplicationTests.java
@@ -106,8 +110,8 @@ Có thể test nhanh bằng file [`api-test.http`](api-test.http) (dùng extensi
 
 - [x] CRUD người dùng (lưu trong bộ nhớ)
 - [ ] Kết nối PostgreSQL bằng Spring Data JPA
-- [ ] Tách lớp Controller / Service / Repository / DTO
-- [ ] Validate dữ liệu và xử lý lỗi tập trung
+- [x] Tách lớp Controller / Service / Repository / DTO
+- [x] Validate dữ liệu và xử lý lỗi tập trung
 - [ ] Bài viết (Post), bình luận (Comment), thẻ (Tag)
 - [ ] Đăng ký, đăng nhập bằng JWT (Spring Security)
 - [ ] Tài liệu API với Swagger (springdoc-openapi)

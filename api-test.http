@@ -15,12 +15,12 @@ POST http://localhost:8080/api/users
 Content-Type: application/json
 
 {
-    "name": "Tran Thi B",
+    "name": "phu",
     "email": "b@example.com"
 }
 
 ### 4. Lấy người dùng có ID 1
-GET http://localhost:8080/api/users/1
+GET http://localhost:8080/api/users/99
 
 ### 5. Cập nhật người dùng có ID 1
 PUT http://localhost:8080/api/users/4
@@ -33,3 +33,18 @@ Content-Type: application/json
 
 ### 6. Xóa người dùng có ID 1
 DELETE http://localhost:8080/api/users/1
+
+### 7. Body rỗng -> 400
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{}
+
+### 8. Email sai định dạng -> 400
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+    "name": "nikabobo",
+    "email": "skibidi toilet"
+}
